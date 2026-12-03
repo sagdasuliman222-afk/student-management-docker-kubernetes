@@ -1,0 +1,25 @@
+# Build
+docker build -t student-management:1.0 .
+
+# Run locally
+docker run --rm -p 5000:5000 student-management:1.0
+
+# Kubernetes
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+
+kubectl get deployments
+kubectl get pods
+kubectl get services
+
+# Scaling
+kubectl scale deployment student-management --replicas=3
+kubectl get pods
+
+# Self-healing test
+kubectl delete pod <POD_NAME>
+kubectl get pods -w
+
+# If using Minikube:
+minikube image load student-management:1.0
+minikube service student-management-service

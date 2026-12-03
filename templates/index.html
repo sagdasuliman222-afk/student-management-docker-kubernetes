@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Student Management System</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    h1 { margin-bottom: 8px; }
+    form { margin: 15px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+    input, button { padding: 9px; margin: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    th { background: #f2f2f2; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Student Management System</h1>
+  <p>Flask + SQLite + Docker + Kubernetes</p>
+
+  <form action="/add" method="post">
+    <h3>Add Student</h3>
+    <input name="name" placeholder="Name" required>
+    <input name="age" type="number" min="1" placeholder="Age" required>
+    <input name="department" placeholder="Department" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <form action="/search" method="get">
+    <input name="q" value="{{ q or '' }}" placeholder="Search by name or department">
+    <button type="submit">Search</button>
+    <a href="/">Show all</a>
+  </form>
+
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Age</th><th>Department</th><th>Action</th></tr>
+    {% for s in students %}
+    <tr>
+      <td>{{ s["id"] }}</td><td>{{ s["name"] }}</td>
+      <td>{{ s["age"] }}</td><td>{{ s["department"] }}</td>
+      <td>
+        <form action="/delete/{{ s['id'] }}" method="post" style="padding:0;border:0">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No students found.</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
